@@ -3,7 +3,7 @@
 // substack: where the piece is read.  image: "images/<slug>.jpg" once the picture is in the site.
 // body: the piece as HTML. A piece with a body opens on this site instead of going to Substack.
 window.POSTS = [
-  { slug: "christmas-is-for-parents", title: "Christmas is for Parents", author: "WBE Notes App", date: "2026-12-26", substack: "https://losermagazine.substack.com/p/christmas-is-for-parents", image: "images/christmas-is-for-parents.jpg", body: null },
+  { slug: "christmas-is-for-parents", title: "Christmas is for Parents", author: "Worst Boyfriend Ever", date: "2026-12-26", substack: "https://losermagazine.substack.com/p/christmas-is-for-parents", image: "images/christmas-is-for-parents.jpg", body: null },
   { slug: "plugs", title: "Plugs", author: "Sam", date: "2026-12-24", substack: "https://losermagazine.substack.com/p/plugs", image: "images/plugs.jpg", body: null },
   { slug: "good-bait-3-stories", title: "Good Bait: 3 Stories by Sean Cavanaugh", author: "loser*", date: "2026-12-10", substack: "https://losermagazine.substack.com/p/good-bait-3-stories", image: "images/good-bait-3-stories.jpg", body: null },
   { slug: "the-road-is-not-empty-if-im-on-it", title: "The Road is not Empty if I’m on it", author: "devinmcnerney", date: "2026-11-19", substack: "https://losermagazine.substack.com/p/the-road-is-not-empty-if-im-on-it", image: null, body: null },
