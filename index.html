@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOSER Magazine</title>
+<meta name="claude:search" content="LOSER Magazine is a small online literary magazine on a bare white page with serif type. Readers page through a grid of large image spaces with title, author and date, or scan a one-page index, and tap a piece to read it, usually on Substack. Radio, Index, Random, Shop and About/Submit links sit under the logo. Radio shows the Loser Radio episodes as image cards that open on SoundCloud; Shop says coming soon.">
+<style>
+/* Layout: centered wordmark and a row of text links, a 1/2/3 column grid of square images, a ruled list for the index, a lettered holding page for the shop */
+:root{
+  --paper:#fff;
+  --ink:#000;
+  --quiet:#707070;
+  --slot:#f1f1f1;
+  --serif:"Times New Roman",Times,"Liberation Serif",Tinos,serif;
+}
+*{box-sizing:border-box}
+html{color-scheme:light;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--serif);padding:0 clamp(16px,6vw,80px) 64px;-webkit-text-size-adjust:100%}
+a{color:inherit;text-underline-offset:.12em}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+img{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.masthead{display:block;width:min(620px,100%);margin:24px auto 0}
+.masthead img{display:block;width:100%;height:auto}
+.site-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(10px,3.2vw,48px);margin:14px 0 32px;font-size:clamp(14px,4.2vw,17px)}
+.site-nav a,.pager a,.adjacent a{text-decoration:none;padding:8px 0}
+.site-nav a:hover,.site-nav a[aria-current],.pager a:hover,.adjacent a:hover{text-decoration:underline}
+</style>
+<header>
+  <a class="masthead" id="home" href="#"><img src="logo.png" alt="LOSER Magazine" width="2400" height="725"></a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="#radio">Radio</a>
+    <a href="#index">Index</a>
+    <a href="#" id="random">Random</a>
+    <a href="#shop">Shop</a>
+    <a href="https://losermag.online/about/">About/Submit</a>
+  </nav>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:56px 24px;max-width:1360px;margin:0 auto}
+@media (min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.thumb{display:block;aspect-ratio:1;overflow:hidden;text-decoration:none}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.slot{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:var(--slot);color:var(--quiet);font-style:italic}
+.card h2{font-size:inherit;font-weight:400;margin:20px 0 0;overflow-wrap:anywhere}
+.card p,.card time{display:block;margin:10px 0 0}
+.pager{display:flex;justify-content:space-between;max-width:1360px;margin:64px auto 0}
+.pager .next{margin-left:auto}
+.shop{width:min(620px,100%);margin:clamp(48px,14vh,160px) auto 0}
+.shop svg{display:block;width:100%;height:auto;fill:var(--ink)}
+</style>
+
+<style>
+.sheet{max-width:920px;margin:0 auto}
+.sheet h1{font-size:inherit;font-weight:400;font-style:italic;margin:0 0 10px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) 11em 10em;gap:2px 24px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--ink)}
+.list a{overflow-wrap:anywhere}
+.list time{text-align:right}
+@media (max-width:640px){
+  .list li{grid-template-columns:minmax(0,1fr) auto}
+  .list a{grid-column:1/-1}
+}
+</style>
+
+<style>
+.post{max-width:1080px;margin:0 auto}
+.lead{margin:0 0 32px}
+.lead img{display:block;max-height:80vh;margin:0 auto}
+.lead .slot{height:auto;aspect-ratio:16/7}
+.column{max-width:660px;margin:0 auto}
+.post-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px;margin:0 0 28px}
+.post-head h1{font-size:23px;line-height:1.3;font-weight:400;margin:0;text-wrap:balance}
+.post-head span{color:var(--quiet)}
+.body{line-height:1.65;overflow-wrap:break-word}
+.body img{display:block;height:auto;margin:24px auto}
+.column time{display:block;margin:40px 0 0}
+.adjacent{display:flex;justify-content:space-between;gap:24px;margin:24px 0 0}
+.adjacent .newer{margin-left:auto}
+</style>
+<main id="view"></main>
+<!-- "Coming soon" drawn like the logo: Arial Bold letterforms squeezed narrow, with the logo's star -->
+<template id="soon"><div class="shop"><svg viewBox="0 0 2400 725" role="img" aria-label="Coming soon"><path d="M106.3 626.2Q146.2 626.2 161.7 514.5L200.1 554.9Q187.7 639.9 163.7 681.4Q139.7 722.8 106.3 722.8Q55.4 722.8 27.7 642.6Q0 562.4 0 418.3Q0 273.7 26.8 196.2Q53.5 118.8 104.3 118.8Q141.4 118.8 164.7 160.2Q188 201.7 197.4 282.1L158.6 311.6Q153.6 267.5 139.2 241.4Q124.8 215.4 105.2 215.4Q75.3 215.4 59.9 267.1Q44.4 318.7 44.4 418.3Q44.4 519.5 60.3 572.9Q76.2 626.2 106.3 626.2ZM411.3 418.3Q411.3 509.9 398.3 579.5Q385.3 649.1 361.1 686Q336.9 722.8 304.6 722.8Q255 722.8 226.8 641.4Q198.6 559.9 198.6 418.3Q198.6 277.1 226.7 197.9Q254.8 118.8 304.9 118.8Q355 118.8 383.1 198.7Q411.3 278.7 411.3 418.3ZM366.3 418.3Q366.3 323.3 350.2 269.4Q334 215.4 304.9 215.4Q275.3 215.4 259.2 268.9Q243 322.5 243 418.3Q243 514.9 259.5 570.6Q276 626.2 304.6 626.2Q334.2 626.2 350.3 572Q366.3 517.9 366.3 418.3ZM604.6 714.5V358.7Q604.6 346.6 604.6 334.6Q604.7 322.5 606.1 230.8Q595.4 342.9 590.4 387L552.4 714.5H521L483 387L467.1 230.8Q468.8 327.5 468.8 358.7V714.5H429.7V127.5H488.7L526.4 455.8L529.7 487.4L536.9 566.2L546.3 472L585 127.5H643.7V714.5ZM676.4 714.5V127.5H720.5V714.5ZM881.5 714.5 789.7 262.5Q792.4 328.3 792.4 368.3V714.5H753.3V127.5H803.6L896.7 583.3Q894.1 520.4 894.1 468.7V127.5H933.2V714.5ZM1059.4 626.6Q1076.5 626.6 1092.7 612.6Q1108.8 598.7 1117.6 577V495.8H1066.2V405H1158V620.8Q1141.3 668.7 1114.4 695.8Q1087.6 722.8 1058.2 722.8Q1006.7 722.8 979.1 643.5Q951.4 564.1 951.4 418.3Q951.4 273.3 979.2 196Q1007 118.8 1059.2 118.8Q1133.3 118.8 1153.5 271.6L1112.9 305.8Q1106.3 261.2 1092.2 238.3Q1078.2 215.4 1059.2 215.4Q1028.1 215.4 1012 267.9Q995.8 320.4 995.8 418.3Q995.8 517.9 1012.5 572.2Q1029.2 626.6 1059.4 626.6ZM1154 1L1186 83L1238 54L1205 132L1236 215L1185 183L1152 262L1153 164L1101 130L1153 101ZM1500.5 545.4Q1500.5 631.6 1467.8 677.2Q1435.1 722.8 1371.8 722.8Q1314 722.8 1281.2 682.8Q1248.4 642.8 1239 561.6L1299.7 542Q1305.9 588.7 1323.8 609.7Q1341.7 630.8 1373.5 630.8Q1439.3 630.8 1439.3 552.4Q1439.3 527.4 1431.8 511.2Q1424.2 494.9 1410.4 484.1Q1396.7 473.3 1357.7 457.9Q1324 442.5 1310.8 433.1Q1297.6 423.7 1286.9 411Q1276.3 398.3 1268.8 380.4Q1261.4 362.5 1257.2 338.3Q1253.1 314.1 1253.1 282.9Q1253.1 203.3 1283.6 161Q1314.2 118.8 1372.6 118.8Q1428.4 118.8 1456.5 152.9Q1484.5 187.1 1492.6 265.8L1431.6 282.1Q1427 244.2 1412.6 225Q1398.2 205.8 1371.3 205.8Q1314.2 205.8 1314.2 275.8Q1314.2 298.7 1320.3 313.3Q1326.4 327.9 1338.3 338.1Q1350.2 348.3 1386.7 363.7Q1429.9 381.6 1448.6 396.8Q1467.2 412 1478.1 432.2Q1489 452.5 1494.7 480.6Q1500.5 508.7 1500.5 545.4ZM1806.7 418.3Q1806.7 509.9 1788.2 579.5Q1769.6 649.1 1735.1 686Q1700.6 722.8 1654.6 722.8Q1583.8 722.8 1543.6 641.4Q1503.5 559.9 1503.5 418.3Q1503.5 277.1 1543.5 197.9Q1583.6 118.8 1655 118.8Q1726.4 118.8 1766.5 198.7Q1806.7 278.7 1806.7 418.3ZM1742.6 418.3Q1742.6 323.3 1719.5 269.4Q1696.5 215.4 1655 215.4Q1612.8 215.4 1589.8 268.9Q1566.8 322.5 1566.8 418.3Q1566.8 514.9 1590.3 570.6Q1613.8 626.2 1654.6 626.2Q1696.7 626.2 1719.7 572Q1742.6 517.9 1742.6 418.3ZM2114.2 418.3Q2114.2 509.9 2095.7 579.5Q2077.1 649.1 2042.6 686Q2008.1 722.8 1962.1 722.8Q1891.3 722.8 1851.1 641.4Q1811 559.9 1811 418.3Q1811 277.1 1851 197.9Q1891.1 118.8 1962.5 118.8Q2033.9 118.8 2074 198.7Q2114.2 278.7 2114.2 418.3ZM2050.1 418.3Q2050.1 323.3 2027.1 269.4Q2004 215.4 1962.5 215.4Q1920.3 215.4 1897.3 268.9Q1874.3 322.5 1874.3 418.3Q1874.3 514.9 1897.8 570.6Q1921.4 626.2 1962.1 626.2Q2004.3 626.2 2027.2 572Q2050.1 517.9 2050.1 418.3ZM2323.3 714.5 2192.4 262.5Q2196.3 328.3 2196.3 368.3V714.5H2140.4V127.5H2212.2L2345 583.3Q2341.2 520.4 2341.2 468.7V127.5H2397V714.5Z"/></svg></div></template>
+<noscript><p>Turn on JavaScript to see the posts.</p></noscript>
+
+<script src="posts.js"></script>
+<script>
+(function () {
+  var PER_PAGE = 9;
+  var PLAYLIST = 'https://soundcloud.com/losermagazine/sets/loser-radio';
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var posts = window.POSTS || [];
+  var shows = window.SHOWS || [];
+  var view = document.getElementById('view');
+  var random = document.getElementById('random');
+  var savedScroll = {};
+  var currentPage = 1;
+  var lastRandom = '';
+
+  function el(tag, attrs) {
+    var node = document.createElement(tag);
+    for (var key in attrs) node.setAttribute(key, attrs[key]);
+    for (var i = 2; i < arguments.length; i++) if (arguments[i] != null) node.append(arguments[i]);
+    return node;
+  }
+  function longDate(d) { var p = d.split('-'); return MONTHS[p[1] - 1] + ' ' + Number(p[2]) + ', ' + p[0]; }
+  function linkFor(p) { return p.substack && !p.body ? p.substack : '#' + p.slug; }
+  function originalUrl(p) { return 'https://imaloser.online/' + p.date.replace(/-/g, '/') + '/' + p.slug + '/'; }
+  function slot() { return el('span', { 'class': 'slot' }, 'image to come'); }
+
+  function picture(p) {
+    if (!p.image) return slot();
+    var img = el('img', { src: p.image, alt: '', loading: 'lazy' });
+    img.addEventListener('error', function () { img.replaceWith(slot()); });
+    return img;
+  }
+
+  function card(p) {
+    var url = p.url || linkFor(p);
+    return el('article', { 'class': 'card' },
+      el('a', { 'class': 'thumb', href: url, tabindex: '-1', 'aria-hidden': 'true' }, picture(p)),
+      el('h2', {}, el('a', { href: url }, p.title)),
+      p.author ? el('p', {}, p.author) : null,
+      el('time', { datetime: p.date }, longDate(p.date)));
+  }
+
+  function showList(n) {
+    var pages = Math.max(1, Math.ceil(posts.length / PER_PAGE));
+    currentPage = Math.min(Math.max(n, 1), pages);
+    var grid = el('div', { 'class': 'grid' });
+    posts.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE).forEach(function (p) { grid.append(card(p)); });
+    var pager = el('nav', { 'class': 'pager', 'aria-label': 'Pagination' });
+    if (currentPage > 1) pager.append(el('a', { href: currentPage === 2 ? '#' : '#page-' + (currentPage - 1) }, 'Previous Page'));
+    if (currentPage < pages) pager.append(el('a', { 'class': 'next', href: '#page-' + (currentPage + 1) }, 'Next Page'));
+    view.replaceChildren(grid, pager);
+    document.title = 'LOSER Magazine';
+    window.scrollTo(0, savedScroll[currentPage] || 0);
+    delete savedScroll[currentPage];
+  }
+
+  function showSheet(name, list) {
+    view.replaceChildren(el('section', { 'class': 'sheet' }, el('h1', {}, name), list));
+    document.title = name + ' – LOSER Magazine';
+    window.scrollTo(0, 0);
+  }
+
+  function showIndex() {
+    var list = el('ul', { 'class': 'list' });
+    posts.forEach(function (p) {
+      list.append(el('li', {},
+        el('a', { href: linkFor(p) }, p.title),
+        el('span', {}, p.author),
+        el('time', { datetime: p.date }, longDate(p.date))));
+    });
+    showSheet('Index', list);
+  }
+
+  function showRadio() {
+    var grid = el('div', { 'class': 'grid' });
+    shows.forEach(function (show) { grid.append(card(show)); });
+    view.replaceChildren(grid,
+      el('nav', { 'class': 'pager' }, el('a', { href: PLAYLIST }, 'Loser Radio on SoundCloud')));
+    document.title = 'Radio – LOSER Magazine';
+    window.scrollTo(0, 0);
+  }
+
+  function showShop() {
+    view.replaceChildren(document.getElementById('soon').content.cloneNode(true));
+    document.title = 'Shop – LOSER Magazine';
+    window.scrollTo(0, 0);
+  }
+
+  function showPost(i) {
+    var p = posts[i], older = posts[i + 1], newer = posts[i - 1];
+    var body = el('div', { 'class': 'body' });
+    if (p.body) {
+      body.innerHTML = p.body;
+      if (p.substack) body.append(el('p', {}, el('a', { href: p.substack }, 'Also on Substack')));
+    } else if (p.substack) {
+      body.append(el('p', {}, el('a', { href: p.substack }, 'Read it on Substack')));
+    } else {
+      body.append(el('p', {},
+        el('i', {}, 'The text of this piece hasn’t been moved over yet. '),
+        el('a', { href: originalUrl(p) }, 'Read it on the current site')));
+    }
+    var more = el('nav', { 'class': 'adjacent', 'aria-label': 'More posts' });
+    if (older) more.append(el('a', { href: linkFor(older) }, '← Previous'));
+    if (newer) more.append(el('a', { 'class': 'newer', href: linkFor(newer) }, 'Next →'));
+    view.replaceChildren(el('article', { 'class': 'post' },
+      el('figure', { 'class': 'lead' }, picture(p)),
+      el('div', { 'class': 'column' },
+        el('div', { 'class': 'post-head' },
+          el('h1', {}, el('a', { href: '#' + p.slug }, p.title)),
+          el('span', {}, p.author)),
+        body,
+        el('time', { datetime: p.date }, p.date.replace(/-/g, '.')),
+        more)));
+    document.title = p.title + ' – LOSER Magazine';
+    window.scrollTo(0, 0);
+  }
+
+  // Random keeps a real link ready, so pieces on Substack open like any other link
+  function reroll() {
+    var here = location.hash;
+    var choices = posts.map(linkFor).filter(function (url) { return url !== here && url !== lastRandom; });
+    if (!choices.length) return;
+    lastRandom = choices[Math.floor(Math.random() * choices.length)];
+    random.setAttribute('href', lastRandom);
+  }
+
+  function route() {
+    var key = location.hash.slice(1);
+    if (key === 'shows') key = 'radio';
+    document.querySelectorAll('.site-nav a').forEach(function (a) {
+      if (a !== random && a.getAttribute('href') === '#' + key) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    reroll();
+    if (key === 'index') return showIndex();
+    if (key === 'radio') return showRadio();
+    if (key === 'shop') return showShop();
+    var i = posts.findIndex(function (p) { return p.slug === key; });
+    if (i >= 0) return showPost(i);
+    var page = /^page-(\d+)$/.exec(key);
+    showList(page ? Number(page[1]) : 1);
+  }
+
+  view.addEventListener('click', function (e) {
+    var a = e.target.closest('.card a');
+    if (a && a.getAttribute('href').charAt(0) === '#') savedScroll[currentPage] = window.scrollY;
+  });
+  random.addEventListener('click', function () { setTimeout(reroll, 0); });
+  document.getElementById('home').addEventListener('click', function () {
+    savedScroll = {};
+    window.scrollTo(0, 0);
+  });
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
