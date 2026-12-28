@@ -9,7 +9,7 @@ window.AUTHORS = {
 };
 window.POSTS = [
   { slug: "christmas-is-for-parents", title: "Christmas is for Parents", author: "Worst Boyfriend Ever", date: "2026-12-26", substack: "https://losermagazine.substack.com/p/christmas-is-for-parents", image: "images/christmas-is-for-parents.jpg", body: null },
-  { slug: "plugs", title: "Plugs", author: "Sam", date: "2026-12-24", substack: "https://losermagazine.substack.com/p/plugs", image: "images/plugs.jpg", body: null },
+  { slug: "plugs", title: "Plugs", author: "Sam Boulos", date: "2026-12-24", substack: "https://losermagazine.substack.com/p/plugs", image: "images/plugs.jpg", body: null },
   { slug: "good-bait-3-stories", title: "Good Bait: 3 Stories by Sean Cavanaugh", author: "Sean Cavanaugh", date: "2026-12-10", substack: "https://losermagazine.substack.com/p/good-bait-3-stories", image: "images/good-bait-3-stories.jpg", body: null },
   { slug: "the-road-is-not-empty-if-im-on-it", title: "The Road is not Empty if I’m on it", author: "Devin McNerney", date: "2026-11-19", substack: "https://losermagazine.substack.com/p/the-road-is-not-empty-if-im-on-it", image: "images/the-road-is-not-empty-if-im-on-it.jpg", body: null },
   { slug: "miku-expo-2026", title: "MIKU EXPO 2026", author: "Daniel Matos", date: "2026-11-09", substack: "https://losermagazine.substack.com/p/miku-expo-2026", image: "images/miku-expo-2026.jpg", body: null },
