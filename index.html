@@ -99,6 +99,7 @@ img{max-width:100%}
   var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var posts = window.POSTS || [];
   var shows = window.SHOWS || [];
+  var authors = window.AUTHORS || {};
   var view = document.getElementById('view');
   var random = document.getElementById('random');
   var savedScroll = {};
@@ -114,6 +115,10 @@ img{max-width:100%}
   function longDate(d) { var p = d.split('-'); return MONTHS[p[1] - 1] + ' ' + Number(p[2]) + ', ' + p[0]; }
   function linkFor(p) { return p.substack && !p.body ? p.substack : '#' + p.slug; }
   function originalUrl(p) { return 'https://imaloser.online/' + p.date.replace(/-/g, '/') + '/' + p.slug + '/'; }
+  function byline(p, tag) {
+    var url = Object.prototype.hasOwnProperty.call(authors, p.author) && authors[p.author];
+    return el(tag, {}, url ? el('a', { href: url }, p.author) : p.author);
+  }
   function slot() { return el('span', { 'class': 'slot' }, 'image to come'); }
 
   function picture(p) {
@@ -128,7 +133,7 @@ img{max-width:100%}
     return el('article', { 'class': 'card' },
       el('a', { 'class': 'thumb', href: url, tabindex: '-1', 'aria-hidden': 'true' }, picture(p)),
       el('h2', {}, el('a', { href: url }, p.title)),
-      p.author ? el('p', {}, p.author) : null,
+      p.author ? byline(p, 'p') : null,
       el('time', { datetime: p.date }, longDate(p.date)));
   }
 
@@ -157,7 +162,7 @@ img{max-width:100%}
     posts.forEach(function (p) {
       list.append(el('li', {},
         el('a', { href: linkFor(p) }, p.title),
-        el('span', {}, p.author),
+        byline(p, 'span'),
         el('time', { datetime: p.date }, longDate(p.date))));
     });
     showSheet('Index', list);
@@ -199,7 +204,7 @@ img{max-width:100%}
       el('div', { 'class': 'column' },
         el('div', { 'class': 'post-head' },
           el('h1', {}, el('a', { href: '#' + p.slug }, p.title)),
-          el('span', {}, p.author)),
+          byline(p, 'span')),
         body,
         el('time', { datetime: p.date }, p.date.replace(/-/g, '.')),
         more)));
