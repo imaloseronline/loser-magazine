@@ -20,8 +20,8 @@ window.POSTS = [
   { slug: "three-is-a-nice-number-of-poems", title: "Three is a nice number of poems", author: "Damon Hubbs", date: "2026-09-07", substack: "https://losermagazine.substack.com/p/three-is-a-nice-number-of-poems", image: "images/three-is-a-nice-number-of-poems.jpg", body: null },
   { slug: "it-will-all-be-over-soon", title: "It will all be over soon", author: "Liam Kelsey", date: "2026-08-22", substack: "https://losermagazine.substack.com/p/it-will-all-be-over-soon", image: "images/it-will-all-be-over-soon.jpg", body: null },
   { slug: "hunnid-bands", title: "Hunnid Bands", author: "David Jadric", date: "2026-08-21", substack: "https://losermagazine.substack.com/p/hunnid-bands", image: "images/hunnid-bands.jpg", body: null },
-  { slug: "fool-me-cant-get-fooled-again", title: "Fool Me Can’t Get Fooled Again", author: "devinmcnerney", date: "2026-03-16", substack: "https://losermagazine.substack.com/p/fool-me-cant-get-fooled-again", image: "images/fool-me-cant-get-fooled-again.jpg", body: null },
-  { slug: "live-fast-die-young", title: "Live Fast Die Young", author: "devinmcnerney", date: "2026-03-16", substack: "https://losermagazine.substack.com/p/live-fast-die-young", image: "images/live-fast-die-young.jpg", body: null },
+  { slug: "fool-me-cant-get-fooled-again", title: "Fool Me Can’t Get Fooled Again", author: "Devin McNerney", date: "2026-03-16", substack: "https://losermagazine.substack.com/p/fool-me-cant-get-fooled-again", image: "images/fool-me-cant-get-fooled-again.jpg", body: null },
+  { slug: "live-fast-die-young", title: "Live Fast Die Young", author: "Devin McNerney", date: "2026-03-16", substack: "https://losermagazine.substack.com/p/live-fast-die-young", image: "images/live-fast-die-young.jpg", body: null },
   { slug: "202-am", title: "coin", author: "David Jadric", date: "2026-03-16", substack: "https://losermagazine.substack.com/p/coin", image: "images/202-am.jpg", body: null },
   { slug: "retard-for-love", title: "RETARD FOR LOVE", author: "Liam Kelsey", date: "2025-12-05", substack: "https://losermagazine.substack.com/p/retard-for-love", image: "images/retard-for-love.jpg", body: null }
 ];
