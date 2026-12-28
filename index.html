@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LOSER Magazine</title>
+<title>Loser* Magazine</title>
 <meta name="claude:search" content="LOSER Magazine is a small online literary magazine on a bare white page with serif type. Readers page through a grid of large pictures with title, author and date, or scan a one-page index, and tap a piece to read it, usually on Substack. Radio, Index, Random, Shop and About/Submit links sit under the logo. Radio shows the Loser Radio episodes as image cards that open on SoundCloud; Shop says coming soon.">
 <style>
 /* Layout: centered wordmark and a row of text links, a 1/2/3 column grid of square images, a ruled list for the index, a lettered holding page for the shop */
@@ -146,14 +146,14 @@ img{max-width:100%}
     if (currentPage > 1) pager.append(el('a', { href: currentPage === 2 ? '#' : '#page-' + (currentPage - 1) }, 'Previous Page'));
     if (currentPage < pages) pager.append(el('a', { 'class': 'next', href: '#page-' + (currentPage + 1) }, 'Next Page'));
     view.replaceChildren(grid, pager);
-    document.title = 'LOSER Magazine';
+    document.title = 'Loser* Magazine';
     window.scrollTo(0, savedScroll[currentPage] || 0);
     delete savedScroll[currentPage];
   }
 
   function showSheet(name, list) {
     view.replaceChildren(el('section', { 'class': 'sheet' }, el('h1', {}, name), list));
-    document.title = name + ' – LOSER Magazine';
+    document.title = name + ' – Loser* Magazine';
     window.scrollTo(0, 0);
   }
 
@@ -173,13 +173,13 @@ img{max-width:100%}
     shows.forEach(function (show) { grid.append(card(show)); });
     view.replaceChildren(grid,
       el('nav', { 'class': 'pager' }, el('a', { href: PLAYLIST }, 'Loser Radio on SoundCloud')));
-    document.title = 'Radio – LOSER Magazine';
+    document.title = 'Radio – Loser* Magazine';
     window.scrollTo(0, 0);
   }
 
   function showShop() {
     view.replaceChildren(document.getElementById('soon').content.cloneNode(true));
-    document.title = 'Shop – LOSER Magazine';
+    document.title = 'Shop – Loser* Magazine';
     window.scrollTo(0, 0);
   }
 
@@ -208,7 +208,7 @@ img{max-width:100%}
         body,
         el('time', { datetime: p.date }, p.date.replace(/-/g, '.')),
         more)));
-    document.title = p.title + ' – LOSER Magazine';
+    document.title = p.title + ' – Loser* Magazine';
     window.scrollTo(0, 0);
   }
 
