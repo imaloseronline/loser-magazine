@@ -39,7 +39,7 @@ img{max-width:100%}
     <a href="#index">Index</a>
     <a href="#" id="random">Random</a>
     <a href="#shop">Shop</a>
-    <a href="https://losermag.online/about/">About/Submit</a>
+    <a href="#about">About/Submit</a>
   </nav>
 </header>
 
@@ -54,6 +54,8 @@ img{max-width:100%}
 .card p,.card time{display:block;margin:10px 0 0}
 .pager{display:flex;justify-content:space-between;margin:64px 0 0}
 .pager .next{margin-left:auto}
+.about{width:min(620px,100%);margin:0 auto;overflow-wrap:break-word}
+.about p{margin:0 0 1.2em}
 .shop{width:min(620px,100%);margin:clamp(48px,14vh,160px) auto 0}
 .shop svg{display:block;width:100%;height:auto;fill:var(--ink)}
 </style>
@@ -89,6 +91,12 @@ img{max-width:100%}
 <main id="view"></main>
 <!-- "Coming soon" drawn like the logo: Arial Bold letterforms squeezed narrow, with the logo's star -->
 <template id="soon"><div class="shop"><svg viewBox="0 0 2400 725" role="img" aria-label="Coming soon"><path d="M106.3 626.2Q146.2 626.2 161.7 514.5L200.1 554.9Q187.7 639.9 163.7 681.4Q139.7 722.8 106.3 722.8Q55.4 722.8 27.7 642.6Q0 562.4 0 418.3Q0 273.7 26.8 196.2Q53.5 118.8 104.3 118.8Q141.4 118.8 164.7 160.2Q188 201.7 197.4 282.1L158.6 311.6Q153.6 267.5 139.2 241.4Q124.8 215.4 105.2 215.4Q75.3 215.4 59.9 267.1Q44.4 318.7 44.4 418.3Q44.4 519.5 60.3 572.9Q76.2 626.2 106.3 626.2ZM411.3 418.3Q411.3 509.9 398.3 579.5Q385.3 649.1 361.1 686Q336.9 722.8 304.6 722.8Q255 722.8 226.8 641.4Q198.6 559.9 198.6 418.3Q198.6 277.1 226.7 197.9Q254.8 118.8 304.9 118.8Q355 118.8 383.1 198.7Q411.3 278.7 411.3 418.3ZM366.3 418.3Q366.3 323.3 350.2 269.4Q334 215.4 304.9 215.4Q275.3 215.4 259.2 268.9Q243 322.5 243 418.3Q243 514.9 259.5 570.6Q276 626.2 304.6 626.2Q334.2 626.2 350.3 572Q366.3 517.9 366.3 418.3ZM604.6 714.5V358.7Q604.6 346.6 604.6 334.6Q604.7 322.5 606.1 230.8Q595.4 342.9 590.4 387L552.4 714.5H521L483 387L467.1 230.8Q468.8 327.5 468.8 358.7V714.5H429.7V127.5H488.7L526.4 455.8L529.7 487.4L536.9 566.2L546.3 472L585 127.5H643.7V714.5ZM676.4 714.5V127.5H720.5V714.5ZM881.5 714.5 789.7 262.5Q792.4 328.3 792.4 368.3V714.5H753.3V127.5H803.6L896.7 583.3Q894.1 520.4 894.1 468.7V127.5H933.2V714.5ZM1059.4 626.6Q1076.5 626.6 1092.7 612.6Q1108.8 598.7 1117.6 577V495.8H1066.2V405H1158V620.8Q1141.3 668.7 1114.4 695.8Q1087.6 722.8 1058.2 722.8Q1006.7 722.8 979.1 643.5Q951.4 564.1 951.4 418.3Q951.4 273.3 979.2 196Q1007 118.8 1059.2 118.8Q1133.3 118.8 1153.5 271.6L1112.9 305.8Q1106.3 261.2 1092.2 238.3Q1078.2 215.4 1059.2 215.4Q1028.1 215.4 1012 267.9Q995.8 320.4 995.8 418.3Q995.8 517.9 1012.5 572.2Q1029.2 626.6 1059.4 626.6ZM1154 1L1186 83L1238 54L1205 132L1236 215L1185 183L1152 262L1153 164L1101 130L1153 101ZM1500.5 545.4Q1500.5 631.6 1467.8 677.2Q1435.1 722.8 1371.8 722.8Q1314 722.8 1281.2 682.8Q1248.4 642.8 1239 561.6L1299.7 542Q1305.9 588.7 1323.8 609.7Q1341.7 630.8 1373.5 630.8Q1439.3 630.8 1439.3 552.4Q1439.3 527.4 1431.8 511.2Q1424.2 494.9 1410.4 484.1Q1396.7 473.3 1357.7 457.9Q1324 442.5 1310.8 433.1Q1297.6 423.7 1286.9 411Q1276.3 398.3 1268.8 380.4Q1261.4 362.5 1257.2 338.3Q1253.1 314.1 1253.1 282.9Q1253.1 203.3 1283.6 161Q1314.2 118.8 1372.6 118.8Q1428.4 118.8 1456.5 152.9Q1484.5 187.1 1492.6 265.8L1431.6 282.1Q1427 244.2 1412.6 225Q1398.2 205.8 1371.3 205.8Q1314.2 205.8 1314.2 275.8Q1314.2 298.7 1320.3 313.3Q1326.4 327.9 1338.3 338.1Q1350.2 348.3 1386.7 363.7Q1429.9 381.6 1448.6 396.8Q1467.2 412 1478.1 432.2Q1489 452.5 1494.7 480.6Q1500.5 508.7 1500.5 545.4ZM1806.7 418.3Q1806.7 509.9 1788.2 579.5Q1769.6 649.1 1735.1 686Q1700.6 722.8 1654.6 722.8Q1583.8 722.8 1543.6 641.4Q1503.5 559.9 1503.5 418.3Q1503.5 277.1 1543.5 197.9Q1583.6 118.8 1655 118.8Q1726.4 118.8 1766.5 198.7Q1806.7 278.7 1806.7 418.3ZM1742.6 418.3Q1742.6 323.3 1719.5 269.4Q1696.5 215.4 1655 215.4Q1612.8 215.4 1589.8 268.9Q1566.8 322.5 1566.8 418.3Q1566.8 514.9 1590.3 570.6Q1613.8 626.2 1654.6 626.2Q1696.7 626.2 1719.7 572Q1742.6 517.9 1742.6 418.3ZM2114.2 418.3Q2114.2 509.9 2095.7 579.5Q2077.1 649.1 2042.6 686Q2008.1 722.8 1962.1 722.8Q1891.3 722.8 1851.1 641.4Q1811 559.9 1811 418.3Q1811 277.1 1851 197.9Q1891.1 118.8 1962.5 118.8Q2033.9 118.8 2074 198.7Q2114.2 278.7 2114.2 418.3ZM2050.1 418.3Q2050.1 323.3 2027.1 269.4Q2004 215.4 1962.5 215.4Q1920.3 215.4 1897.3 268.9Q1874.3 322.5 1874.3 418.3Q1874.3 514.9 1897.8 570.6Q1921.4 626.2 1962.1 626.2Q2004.3 626.2 2027.2 572Q2050.1 517.9 2050.1 418.3ZM2323.3 714.5 2192.4 262.5Q2196.3 328.3 2196.3 368.3V714.5H2140.4V127.5H2212.2L2345 583.3Q2341.2 520.4 2341.2 468.7V127.5H2397V714.5Z"/></svg></div></template>
+<!-- About/Submit, in the editor's words -->
+<template id="about-text"><div class="about">
+  <p>interesting and embarrassing and sincere fiction and nonfiction</p>
+  <p>submit substantial works of literature to <a href="mailto:imaloseronlinee@gmail.com">imaloseronlinee@gmail.com</a>.</p>
+  <p>submissions are open on a rolling basis. make the subject something funny or i might not read it. if you don’t hear anything in two weeks assume its over, but never give up. you’re not a loser; i’m afraid you are loved, dearly.</p>
+</div></template>
 <noscript><p>Turn on JavaScript to see the posts.</p></noscript>
 
 <script src="posts.js"></script>
@@ -183,6 +191,12 @@ img{max-width:100%}
     window.scrollTo(0, 0);
   }
 
+  function showAbout() {
+    view.replaceChildren(document.getElementById('about-text').content.cloneNode(true));
+    document.title = 'About – Loser* Magazine';
+    window.scrollTo(0, 0);
+  }
+
   function showPost(i) {
     var p = posts[i], older = posts[i + 1], newer = posts[i - 1];
     var body = el('div', { 'class': 'body' });
@@ -232,6 +246,7 @@ img{max-width:100%}
     if (key === 'index') return showIndex();
     if (key === 'radio') return showRadio();
     if (key === 'shop') return showShop();
+    if (key === 'about') return showAbout();
     var i = posts.findIndex(function (p) { return p.slug === key; });
     if (i >= 0) return showPost(i);
     var page = /^page-(\d+)$/.exec(key);
