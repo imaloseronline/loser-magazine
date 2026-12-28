@@ -24,7 +24,7 @@ window.POSTS = [
 ];
 
 window.SHOWS = [
-  { title: "LOSER* RADIO 03 w/djdepreciation", date: "2026-10-02", url: "https://soundcloud.com/losermagazine/nate-listen-to-this-at-work", image: null },
-  { title: "loserradio02 w/ emeel", date: "2026-04-15", url: "https://soundcloud.com/losermagazine/loserradio02-w-emeel", image: null },
-  { title: "loserradio01 w/ djdepreciation", date: "2026-01-26", url: "https://soundcloud.com/losermagazine/loserradio01-w-djdepreciation", image: null }
+  { title: "LOSER* RADIO 03 w/djdepreciation", date: "2026-10-02", url: "https://soundcloud.com/losermagazine/nate-listen-to-this-at-work", image: "images/radio-03.jpg" },
+  { title: "loserradio02 w/ emeel", date: "2026-04-15", url: "https://soundcloud.com/losermagazine/loserradio02-w-emeel", image: "images/radio-02.jpg" },
+  { title: "loserradio01 w/ djdepreciation", date: "2026-01-26", url: "https://soundcloud.com/losermagazine/loserradio01-w-djdepreciation", image: "images/radio-01.jpg" }
 ];
