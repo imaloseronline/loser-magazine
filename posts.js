@@ -3,23 +3,24 @@
 // substack: where the piece is read.  image: "images/<slug>.jpg" once the picture is in the site.
 // body: the piece as HTML. A piece with a body opens on this site instead of going to Substack.
 window.POSTS = [
-  { slug: "plugs", title: "Plugs", author: "Sam", date: "2026-12-24", substack: "https://losermagazine.substack.com/p/plugs", image: null, body: null },
-  { slug: "good-bait-3-stories", title: "Good Bait: 3 Stories by Sean Cavanaugh", author: "loser*", date: "2026-12-10", substack: "https://losermagazine.substack.com/p/good-bait-3-stories", image: null, body: null },
+  { slug: "christmas-is-for-parents", title: "Christmas is for Parents", author: "WBE Notes App", date: "2026-12-26", substack: "https://losermagazine.substack.com/p/christmas-is-for-parents", image: "images/christmas-is-for-parents.jpg", body: null },
+  { slug: "plugs", title: "Plugs", author: "Sam", date: "2026-12-24", substack: "https://losermagazine.substack.com/p/plugs", image: "images/plugs.jpg", body: null },
+  { slug: "good-bait-3-stories", title: "Good Bait: 3 Stories by Sean Cavanaugh", author: "loser*", date: "2026-12-10", substack: "https://losermagazine.substack.com/p/good-bait-3-stories", image: "images/good-bait-3-stories.jpg", body: null },
   { slug: "the-road-is-not-empty-if-im-on-it", title: "The Road is not Empty if I’m on it", author: "devinmcnerney", date: "2026-11-19", substack: "https://losermagazine.substack.com/p/the-road-is-not-empty-if-im-on-it", image: null, body: null },
   { slug: "miku-expo-2026", title: "MIKU EXPO 2026", author: "Daniel Matos", date: "2026-11-09", substack: "https://losermagazine.substack.com/p/miku-expo-2026", image: null, body: null },
   { slug: "the-boys", title: "The Boys", author: "loser*", date: "2026-10-22", substack: "https://losermagazine.substack.com/p/the-boys", image: null, body: null },
-  { slug: "qi-links", title: "Qi Links", author: "devinmcnerney", date: "2026-10-18", substack: "https://losermagazine.substack.com/p/qi-links", image: null, body: null },
-  { slug: "esta-de-la-cacaesta-de-la-caca", title: "está de la caca", author: "Secret Candidate", date: "2026-09-23", substack: "https://losermagazine.substack.com/p/esta-de-la-caca", image: null, body: null },
+  { slug: "qi-links", title: "Qi Links", author: "devinmcnerney", date: "2026-10-18", substack: "https://losermagazine.substack.com/p/qi-links", image: "images/qi-links.jpg", body: null },
+  { slug: "esta-de-la-cacaesta-de-la-caca", title: "está de la caca", author: "Secret Candidate", date: "2026-09-23", substack: "https://losermagazine.substack.com/p/esta-de-la-caca", image: "images/esta-de-la-cacaesta-de-la-caca.jpg", body: null },
   { slug: "confronting-my-number-one-opp-an-interview-with-conor-hultman", title: "confronting my number one opp (an interview with Conor Hultman)", author: "loser*", date: "2026-09-23", substack: "https://losermagazine.substack.com/p/confronting-my-number-1-opp", image: null, body: null },
-  { slug: "three-is-a-nice-number-of-poems", title: "Three is a nice number of poems", author: "hubbsdamon", date: "2026-09-07", substack: "https://losermagazine.substack.com/p/three-is-a-nice-number-of-poems", image: null, body: null },
-  { slug: "it-will-all-be-over-soon", title: "It will all be over soon", author: "Liam K", date: "2026-08-22", substack: "https://losermagazine.substack.com/p/it-will-all-be-over-soon", image: null, body: null },
-  { slug: "hunnid-bands", title: "Hunnid Bands", author: "loser*", date: "2026-08-21", substack: "https://losermagazine.substack.com/p/hunnid-bands", image: null, body: null },
-  { slug: "fool-me-cant-get-fooled-again", title: "Fool Me Can’t Get Fooled Again", author: "devinmcnerney", date: "2026-03-16", substack: "https://losermagazine.substack.com/p/fool-me-cant-get-fooled-again", image: null, body: null },
-  { slug: "live-fast-die-young", title: "Live Fast Die Young", author: "devinmcnerney", date: "2026-03-16", substack: "https://losermagazine.substack.com/p/live-fast-die-young", image: null, body: null },
+  { slug: "three-is-a-nice-number-of-poems", title: "Three is a nice number of poems", author: "hubbsdamon", date: "2026-09-07", substack: "https://losermagazine.substack.com/p/three-is-a-nice-number-of-poems", image: "images/three-is-a-nice-number-of-poems.jpg", body: null },
+  { slug: "it-will-all-be-over-soon", title: "It will all be over soon", author: "Liam K", date: "2026-08-22", substack: "https://losermagazine.substack.com/p/it-will-all-be-over-soon", image: "images/it-will-all-be-over-soon.jpg", body: null },
+  { slug: "hunnid-bands", title: "Hunnid Bands", author: "loser*", date: "2026-08-21", substack: "https://losermagazine.substack.com/p/hunnid-bands", image: "images/hunnid-bands.jpg", body: null },
+  { slug: "fool-me-cant-get-fooled-again", title: "Fool Me Can’t Get Fooled Again", author: "devinmcnerney", date: "2026-03-16", substack: "https://losermagazine.substack.com/p/fool-me-cant-get-fooled-again", image: "images/fool-me-cant-get-fooled-again.jpg", body: null },
+  { slug: "live-fast-die-young", title: "Live Fast Die Young", author: "devinmcnerney", date: "2026-03-16", substack: "https://losermagazine.substack.com/p/live-fast-die-young", image: "images/live-fast-die-young.jpg", body: null },
   { slug: "202-am", title: "coin", author: "loser*", date: "2026-03-16", substack: "https://losermagazine.substack.com/p/coin", image: null, body: null },
   { slug: "emeel-interview", title: "emeel interview", author: "loser*", date: "2026-03-16", substack: null, image: null, body: null },
   { slug: "deeg-interview", title: "deeg interview", author: "loser*", date: "2025-12-22", substack: null, image: null, body: null },
-  { slug: "retard-for-love", title: "RETARD FOR LOVE", author: "Liam K", date: "2025-12-05", substack: "https://losermagazine.substack.com/p/retard-for-love", image: null, body: null }
+  { slug: "retard-for-love", title: "RETARD FOR LOVE", author: "Liam K", date: "2025-12-05", substack: "https://losermagazine.substack.com/p/retard-for-love", image: "images/retard-for-love.jpg", body: null }
 ];
 
 window.SHOWS = [
