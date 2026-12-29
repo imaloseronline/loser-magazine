@@ -267,5 +267,37 @@ img{max-width:100%}
   route();
 })();
 </script>
+
+<!-- Private visitor stats (GoatCounter, no cookies). Only runs on the real domain. -->
+<script>
+(function () {
+  if (!/(^|\.)imaloser\.online$/.test(location.hostname)) return;
+
+  // The pages here are the part after the #, so that gets counted too
+  function page() { return location.pathname + location.search + location.hash; }
+  function count(hit) { if (window.goatcounter.count) window.goatcounter.count(hit); }
+  window.goatcounter = { path: page };
+  window.addEventListener('hashchange', function () { count({ path: page() }); });
+
+  // Clicks that leave the site: Substack pieces, SoundCloud shows, author pages
+  function leaving(e) {
+    if (e.button > 1) return;
+    var a = e.target.closest('a[href^="http"]');
+    if (!a || a.hostname === location.hostname) return;
+    var piece = (window.POSTS || []).concat(window.SHOWS || []).find(function (p) {
+      return (p.url || p.substack) === a.getAttribute('href');
+    });
+    count({ path: a.hostname + a.pathname, title: piece ? piece.title : a.textContent.trim(), event: true });
+  }
+  document.addEventListener('click', leaving);
+  document.addEventListener('auxclick', leaving);
+
+  var script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://gc.zgo.at/count.js';
+  script.setAttribute('data-goatcounter', 'https://imaloseronline.goatcounter.com/count');
+  document.body.append(script);
+})();
+</script>
 </body>
 </html>
